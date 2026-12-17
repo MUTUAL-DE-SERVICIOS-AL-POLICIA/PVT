@@ -39,7 +39,7 @@ class LoanModalityParameter extends Model
         'eval_percentage',
         'suggested_debt_index',
         'modality_refinancing_id',
-        'modlaity_reprogramming_id'
+        'modality_reprogramming_id'
     ];
 
     public function getDecimalIndexAttribute()
@@ -64,11 +64,11 @@ class LoanModalityParameter extends Model
 
     public function refinancing_modality()
     {
-        return $this->hasOne(Proceduremodality::class, 'id', 'modality_refinancing_id');
+        return $this->hasOne(ProcedureModality::class, 'id', 'modality_refinancing_id');
     }
 
     public function reprogramming_modality()
     {
-        return $this->hasOne(Proceduremodality::class, 'id', 'modality_reprogramming_id');
+        return $this->hasOne(ProcedureModality::class, 'id', 'modality_reprogramming_id');
     }
 }
