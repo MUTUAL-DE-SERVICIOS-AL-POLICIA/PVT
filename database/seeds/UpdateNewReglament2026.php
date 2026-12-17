@@ -104,10 +104,95 @@ class UpdateNewReglament2026 extends Seeder
                     'is_valid' => true,
                     'workflow_id' => 10,
             ]);
+            // CREACIÓN DE SUBMODALIDADES DE REFINANCIAMIENTO Y REPROGRAMACIÓN
+            $reprogramacionMiPrimerModalityId = DB::table('procedure_modalities')->insertGetId([
+                    'procedure_type_id' => $miPrimerPrestamoId,
+                    'name' => 'Reprogramación de Mi Primer Préstamo con Garantía Personal Sector Activo',
+                    'shortened' => 'REP-PRI-ACT',
+                    'is_valid' => true,
+                    'workflow_id' => 12,
+            ]);
             $refinanciamientoFidelidadModalityId = DB::table('procedure_modalities')->insertGetId([
                     'procedure_type_id' => $prestamoFidelidadId,
-                    'name' => 'Refinanciamiento Fidelidad para el Sector Activo',
+                    'name' => 'Refinanciamiento Préstamo Fidelidad para el Sector Activo',
                     'shortened' => 'REF-FID-ACT',
+                    'is_valid' => true,
+                    'workflow_id' => 11,
+            ]);
+            $reprogramacionFidelidadModalityId = DB::table('procedure_modalities')->insertGetId([
+                    'procedure_type_id' => $prestamoFidelidadId,
+                    'name' => 'Reprogramación de Préstamo Fidelidad para el Sector Activo',
+                    'shortened' => 'REP-FID-ACT',
+                    'is_valid' => true,
+                    'workflow_id' => 12,
+            ]);
+            $reprogramacionRefFidelidadModalityId = DB::table('procedure_modalities')->insertGetId([
+                    'procedure_type_id' => $prestamoFidelidadId,
+                    'name' => 'Reprogramación del Refinanciamiento de Préstamo Fidelidad para el Sector Activo',
+                    'shortened' => 'REP-REF-FID-ACT',
+                    'is_valid' => true,
+                    'workflow_id' => 12,
+            ]);
+            $refinanciamientoLarDis1GModalityId = DB::table('procedure_modalities')->insertGetId([
+                    'procedure_type_id' => 12, 
+                    'name' => 'Refinanciamiento Largo Plazo con Garantía Personal en Disponibilidad con un Garante',
+                    'shortened' => 'REF-LAR-DIS-1G',
+                    'is_valid' => true,
+                    'workflow_id' => 11,
+            ]);
+            $refinanciamientoLarDis2GModalityId = DB::table('procedure_modalities')->insertGetId([
+                    'procedure_type_id' => 12,
+                    'name' => 'Refinanciamiento Largo Plazo con Garantía Personal en Disponibilidad con dos Garantes',
+                    'shortened' => 'REF-LAR-DIS-2G',
+                    'is_valid' => true,
+                    'workflow_id' => 11,
+            ]);
+            $reprogramacionLarDis1GModalityId = DB::table('procedure_modalities')->insertGetId([
+                    'procedure_type_id' => 12,
+                    'name' => 'Reprogramación Largo Plazo con Garantía Personal en Disponibilidad con un Garante',
+                    'shortened' => 'REP-LAR-DIS-1G',
+                    'is_valid' => true,
+                    'workflow_id' => 12,
+            ]);
+            $reprogramacionLarDis2GModalityId = DB::table('procedure_modalities')->insertGetId([
+                    'procedure_type_id' => 12,
+                    'name' => 'Reprogramación Largo Plazo con Garantía Personal en Disponibilidad con dos Garantes',
+                    'shortened' => 'REP-LAR-DIS-2G',
+                    'is_valid' => true,
+                    'workflow_id' => 12,
+            ]);
+            $repRefLarDis1GModalityId = DB::table('procedure_modalities')->insertGetId([
+                    'procedure_type_id' => 12,
+                    'name' => 'Reprogramación del Refinanciamiento Largo Plazo con Garantía Personal en Disponibilidad con un Garante',
+                    'shortened' => 'REP-REF-LAR-DIS-1G',
+                    'is_valid' => true,
+                    'workflow_id' => 12,
+            ]);
+            $repRefLarDis2GModalityId = DB::table('procedure_modalities')->insertGetId([
+                    'procedure_type_id' => 12,
+                    'name' => 'Reprogramación del Refinanciamiento Largo Plazo con Garantía Personal en Disponibilidad con dos Garantes',
+                    'shortened' => 'REP-REF-LAR-DIS-2G',
+                    'is_valid' => true,
+                    'workflow_id' => 12,
+            ]);
+            $refinanciamientoFondoMenorModalityId = DB::table('procedure_modalities')->insertGetId([
+                    'procedure_type_id' => 28,
+                    'name' => 'Refinanciamiento para el Sector Activo con Garantía del Beneficio del Fondo de Retiro Policial Solidario Menor',
+                    'shortened' => 'REF-FON-MEN',
+                    'is_valid' => true,
+                    'workflow_id' => 11,
+            ]);
+            $refinanciamientoFondoMayorModalityId = DB::table('procedure_modalities')->insertGetId([
+                    'procedure_type_id' => 28,
+                    'name' => 'Refinanciamiento para el Sector Activo con Garantía del Beneficio del Fondo de Retiro Policial Solidario Mayor',
+                    'shortened' => 'REF-FON-MAY',
+                    'is_valid' => true,
+                    'workflow_id' => 11,
+            ]);
+            $refinanciamientoEstacionalModalityId = DB::table('procedure_modalities')->insertGetId([
+                    'procedure_type_id' => 29,
+                    'name' => 'Refinanciamiento de Préstamo Estacional para el Sector Pasivo de la Policía Boliviana con Cónyuge',
+                    'shortened' => 'REF-EST-PAS-CON',
                     'is_valid' => true,
                     'workflow_id' => 11,
             ]);
@@ -122,7 +207,7 @@ class UpdateNewReglament2026 extends Seeder
                     'max_lenders' => 1,
                     'min_guarantor_category' => 0,
                     'max_guarantor_category' => 1,
-                    'min_lender_category' => 0,  // ?
+                    'min_lender_category' => 0,     // ?
                     'max_lender_category' => 1,     // ?
                     'max_cosigner' => 0,
                     'personal_reference' => true,
@@ -135,14 +220,15 @@ class UpdateNewReglament2026 extends Seeder
                     'print_form_qualification_platform' => false,
                     'loan_procedure_id' => $loanProcedureId,
                     'max_approved_amount' => null,
-                    'guarantor_debt_index' => null,
+                    'guarantor_debt_index' => 30,
                     'loan_month_term' => 1,
-                    'coverage_percentage' => 1,
+                    'coverage_percentage' => 0,
                     'eval_percentage' => 0.25,
                     'suggested_debt_index' => 50,
                     'modality_refinancing_id' => null,
                     'modality_reprogramming_id' => null,
                     'min_service_years' => 0,
+                    'min_remaining_installments' => 3,
                 ],
                 // Préstamo Fidelidad para el Sector Activo 
                 [
@@ -166,14 +252,15 @@ class UpdateNewReglament2026 extends Seeder
                     'print_form_qualification_platform' => false,
                     'loan_procedure_id' => $loanProcedureId,
                     'max_approved_amount' => 80001,
-                    'guarantor_debt_index' => null,
+                    'guarantor_debt_index' => 30,
                     'loan_month_term' => 1,
-                    'coverage_percentage' => 1,
+                    'coverage_percentage' => 0,
                     'eval_percentage' => 0.25,
                     'suggested_debt_index' => 50,
                     'modality_refinancing_id' => null,
                     'modality_reprogramming_id' => null,
                     'min_service_years' => 1, 
+                    'min_remaining_installments' => 3,
                 ],
                 // Refinanciamiento Préstamo Fidelidad para el Sector Activo
                 [
@@ -197,14 +284,15 @@ class UpdateNewReglament2026 extends Seeder
                     'print_form_qualification_platform' => false,
                     'loan_procedure_id' => $loanProcedureId,
                     'max_approved_amount' => 80001,
-                    'guarantor_debt_index' => null,
+                    'guarantor_debt_index' => 30,
                     'loan_month_term' => 1,
-                    'coverage_percentage' => 1,
+                    'coverage_percentage' => 0,
                     'eval_percentage' => 0.25,
                     'suggested_debt_index' => 50,
                     'modality_refinancing_id' => $prestamoFidelidadModalityId,
                     'modality_reprogramming_id' => null,
                     'min_service_years' => 1,
+                    'min_remaining_installments' => 3,
                 ],
             ]);
             // CREACIÓN DE INTERÉS NUEVAS SUBMODALIDADES EN LA TABLA loan_interests
