@@ -906,6 +906,38 @@ class UpdateNewReglament2026 extends Seeder
                     'min_remaining_installments' => 3,
                 ],
                 [
+                    // Largo Plazo con Garantía Personal en Disponibilidad con un Garante
+                    'procedure_modality_id' => 97,      
+                    'debt_index' => 70,
+                    'quantity_ballots' => 1,
+                    'guarantors' => 1,
+                    'max_lenders' => 1,
+                    'min_guarantor_category' => 0.35,
+                    'max_guarantor_category' => 1,
+                    'min_lender_category' => 0,
+                    'max_lender_category' => 1,
+                    'max_cosigner' => 0,
+                    'personal_reference' => true,
+                    'maximum_amount_modality' => 70000,
+                    'minimum_amount_modality' => 1,
+                    'maximum_term_modality' => 60,
+                    'minimum_term_modality' => 1,
+                    'print_contract_platform' => false,
+                    'print_receipt_fund_rotary' => false,
+                    'print_form_qualification_platform' => false,
+                    'loan_procedure_id' => $loanProcedureId,
+                    'max_approved_amount' => null,
+                    'guarantor_debt_index' => 30,
+                    'loan_month_term' => 1,
+                    'coverage_percentage' => 1,
+                    'eval_percentage' => 0.25,
+                    'suggested_debt_index' => 50,
+                    'modality_refinancing_id' => $refinanciamientoLarDis1GModalityId,
+                    'modality_reprogramming_id' => $reprogramacionLarDis1GModalityId,
+                    'min_service_years' => 1,
+                    'min_remaining_installments' => 3,
+                ],
+                [
                     // Largo Plazo con Garantía Personal en Disponibilidad con dos garantes
                     'procedure_modality_id' => 65,
                     'debt_index' => 70,
@@ -1652,7 +1684,7 @@ class UpdateNewReglament2026 extends Seeder
                     'max_lenders' => 1,
                     'min_guarantor_category' => 0.35,
                     'max_guarantor_category' => 1,
-                    'min_lender_category' => 0
+                    'min_lender_category' => 0,
                     'max_lender_category' => 1,
                     'max_cosigner' => 0,
                     'personal_reference' => true,
@@ -1697,6 +1729,16 @@ class UpdateNewReglament2026 extends Seeder
                     'updated_at' => now()
                 ]
             ]);
+            // Reprogramación de Mi Primer Préstamo con Garantía Personal Sector Activo
+            DB::table('loan_interests')->insert([
+                [
+                    'procedure_modality_id' => $reprogramacionMiPrimerModalityId,
+                    'annual_interest' => 20,
+                    'penal_interest' => 6,
+                    'created_at' => now(),
+                    'updated_at' => now()
+                ]
+            ]);
             // Refinanciamiento Préstamo Fidelidad para el Sector Activo
             DB::table('loan_interests')->insert([
                 [
@@ -1707,6 +1749,126 @@ class UpdateNewReglament2026 extends Seeder
                     'updated_at' => now()
                 ]
             ]);
+            // Reprogramación de Préstamo Fidelidad para el Sector Activo
+            DB::table('loan_interests')->insert([
+                [
+                    'procedure_modality_id' => $reprogramacionFidelidadModalityId,
+                    'annual_interest' => 13.2,
+                    'penal_interest' => 6,
+                    'created_at' => now(),
+                    'updated_at' => now()
+                ]
+            ]);
+            // Reprogramación de Préstamo Fidelidad para el Sector Activo
+            DB::table('loan_interests')->insert([
+                [
+                    'procedure_modality_id' => $reprogramacionFidelidadModalityId,
+                    'annual_interest' => 13.2,
+                    'penal_interest' => 6,
+                    'created_at' => now(),
+                    'updated_at' => now()
+                ]
+            ]);       
+            // Reprogramación del Refinanciamiento de Préstamo Fidelidad para el Sector Activo
+            DB::table('loan_interests')->insert([
+                [
+                    'procedure_modality_id' => $reprogramacionRefFidelidadModalityId,
+                    'annual_interest' => 13.2,
+                    'penal_interest' => 6,
+                    'created_at' => now(),
+                    'updated_at' => now()
+                ]
+            ]);            
+            // Refinanciamiento Largo Plazo con Garantía Personal en Disponibilidad con un Garante
+            DB::table('loan_interests')->insert([
+                [
+                    'procedure_modality_id' => $refinanciamientoLarDis1GModalityId,
+                    'annual_interest' => 13.2,
+                    'penal_interest' => 6,
+                    'created_at' => now(),
+                    'updated_at' => now()
+                ]
+            ]);
+            // Refinanciamiento Largo Plazo con Garantía Personal en Disponibilidad con dos Garantes
+            DB::table('loan_interests')->insert([
+                [
+                    'procedure_modality_id' => $refinanciamientoLarDis2GModalityId,
+                    'annual_interest' => 13.2,
+                    'penal_interest' => 6,
+                    'created_at' => now(),
+                    'updated_at' => now()
+                ]
+            ]);       
+            // Reprogramación Largo Plazo con Garantía Personal en Disponibilidad con un Garante
+            DB::table('loan_interests')->insert([
+                [
+                    'procedure_modality_id' => $reprogramacionLarDis1GModalityId,
+                    'annual_interest' => 13.2,
+                    'penal_interest' => 6,
+                    'created_at' => now(),
+                    'updated_at' => now()
+                ]
+            ]);            
+            // Reprogramación Largo Plazo con Garantía Personal en Disponibilidad con dos Garantes
+            DB::table('loan_interests')->insert([
+                [
+                    'procedure_modality_id' => $reprogramacionLarDis2GModalityId,
+                    'annual_interest' => 13.2,
+                    'penal_interest' => 6,
+                    'created_at' => now(),
+                    'updated_at' => now()
+                ]
+            ]);
+            // Reprogramación del Refinanciamiento Largo Plazo con Garantía Personal en Disponibilidad con un Garante
+            DB::table('loan_interests')->insert([
+                [
+                    'procedure_modality_id' => $repRefLarDis1GModalityId,
+                    'annual_interest' => 13.2,
+                    'penal_interest' => 6,
+                    'created_at' => now(),
+                    'updated_at' => now()
+                ]
+            ]);       
+            // Reprogramación del Refinanciamiento Largo Plazo con Garantía Personal en Disponibilidad con dos Garantes
+            DB::table('loan_interests')->insert([
+                [
+                    'procedure_modality_id' => $repRefLarDis2GModalityId,
+                    'annual_interest' => 13.2,
+                    'penal_interest' => 6,
+                    'created_at' => now(),
+                    'updated_at' => now()
+                ]
+            ]);            
+            // Refinanciamiento para el Sector Activo con Garantía del Beneficio del Fondo de Retiro Policial Solidario Menor
+            DB::table('loan_interests')->insert([
+                [
+                    'procedure_modality_id' => $refinanciamientoFondoMenorModalityId,
+                    'annual_interest' => 20,
+                    'penal_interest' => 6,
+                    'created_at' => now(),
+                    'updated_at' => now()
+                ]
+            ]);
+            // Refinanciamiento para el Sector Activo con Garantía del Beneficio del Fondo de Retiro Policial Solidario Mayor
+            DB::table('loan_interests')->insert([
+                [
+                    'procedure_modality_id' => $refinanciamientoFondoMayorModalityId,
+                    'annual_interest' => 13.2,
+                    'penal_interest' => 6,
+                    'created_at' => now(),
+                    'updated_at' => now()
+                ]
+            ]);       
+            // Refinanciamiento de Préstamo Estacional para el Sector Pasivo de la Policía Boliviana con Cónyuge
+            DB::table('loan_interests')->insert([
+                [
+                    'procedure_modality_id' => $refinanciamientoEstacionalModalityId,
+                    'annual_interest' => 15,
+                    'penal_interest' => 6,
+                    'created_at' => now(),
+                    'updated_at' => now()
+                ]
+            ]);   
 
             // ASIGNACIÓN DE DESTINOS DE LAS NUEVAS MODALIDADES
             DB::table('loan_destiny_procedure_type')->insert([
