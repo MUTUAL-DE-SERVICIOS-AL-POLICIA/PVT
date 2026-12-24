@@ -82,19 +82,14 @@ class ImportationReportController extends Controller
         array_push($conditions, array('view_loan_amortizations.modality_shortened_loan_payment', 'like', "{$procedure_modality_id}"));
 
         $list_loan = DB::table('view_loan_amortizations')
+                    ->join('loans as l', 'l.id', '=', 'view_loan_amortizations.id_loan')
+                    ->join('procedure_modalities as pm', 'pm.id', '=', 'l.procedure_modality_id')
+                    ->join('procedure_types as pt', 'pt.id', '=', 'pm.procedure_type_id')
                     ->where($conditions)
-                    ->select('*')
+                    ->select('view_loan_amortizations.*', 'pt.second_name as modality', 'pm.shortened as sub_modality')
+                    ->selectRaw("'***' as separation")
                     ->orderBy('code_loan', $order_loan)
                     ->get();
-
-      //  return $list_loan;
-
-      foreach ($list_loan as $loan) {
-        $padron = Loan::where('id', $loan->id_loan)->first();
-        $loan->modality=$padron->modality->procedure_type->second_name;
-        $loan->sub_modality=$padron->modality->shortened;
-        $loan->separation='***';
-        }
 
         $File="Amortizaciones_".$request->origin.'_'.$period->month.'_'.$period->year;
         $data=array(
