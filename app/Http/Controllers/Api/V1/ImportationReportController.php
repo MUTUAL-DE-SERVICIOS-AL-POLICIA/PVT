@@ -140,7 +140,7 @@ class ImportationReportController extends Controller
                 ));
             }
         $export = new ArchivoPrimarioExport($data);
-        return Excel::download($export, $File.'.xls');
+        return Excel::download($export, $File.'.xlsx', \Maatwebsite\Excel\Excel::XLSX);
     }
 
     //reporte de senasir
