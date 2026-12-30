@@ -44,11 +44,6 @@ class UpdateNewReglament2026Part2 extends Seeder
                 'created_at' => now(),
                 'updated_at' => now()
             ]);
-            $documentId5 = DB::table('procedure_documents')->insertGetId([
-                'name' => 'Cédula de identidad del Solicitante.',
-                'created_at' => now(),
-                'updated_at' => now()
-            ]);
             $documentId6 = DB::table('procedure_documents')->insertGetId([
                 'name' => 'Cédula de identidad.',
                 'created_at' => now(),
@@ -59,11 +54,6 @@ class UpdateNewReglament2026Part2 extends Seeder
                 'created_at' => now(),
                 'updated_at' => now()
             ]);
-            $documentId9 = DB::table('procedure_documents')->insertGetId([
-                'name' => 'Última boleta de pago del garante dos cargada en la herramienta informática PVT.',
-                'created_at' => now(),
-                'updated_at' => now()
-            ]);
             $documentId10 = DB::table('procedure_documents')->insertGetId([
                 'name' => 'Respaldo médico.',
                 'created_at' => now(),
@@ -71,11 +61,6 @@ class UpdateNewReglament2026Part2 extends Seeder
             ]);
             $documentId11 = DB::table('procedure_documents')->insertGetId([
                 'name' => 'Certificado de Pensión de jubilación.',
-                'created_at' => now(),
-                'updated_at' => now()
-            ]);
-            $documentId12 = DB::table('procedure_documents')->insertGetId([
-                'name' => 'Certificado de Pensión de jubilación del Garante.',
                 'created_at' => now(),
                 'updated_at' => now()
             ]);
@@ -1134,7 +1119,7 @@ class UpdateNewReglament2026Part2 extends Seeder
                     'updated_at' => now()
                 ]
             ]);
-// REVISARRRRR
+
             // Largo Plazo con Garantía Personal Sector Activo con un Garante
             ProcedureRequirement::where('id', 2245)->delete();
             ProcedureRequirement::where('id', 2246)->delete();
@@ -1185,7 +1170,6 @@ class UpdateNewReglament2026Part2 extends Seeder
             ProcedureRequirement::where('id', 2255)->delete();
             ProcedureRequirement::where('id', 2256)->delete();
             ProcedureRequirement::where('id', 2259)->delete();
-            ProcedureRequirement::where('id', 3349)->delete();
             DB::table('procedure_requirements')->insert([
                 [
                     'procedure_modality_id' => 43,
@@ -1218,15 +1202,6 @@ class UpdateNewReglament2026Part2 extends Seeder
                     'procedure_modality_id' => 43,
                     'procedure_document_id' => $documentId2,
                     'number' => 5,
-                    'created_at' => now(),
-                    'updated_at' => now()
-                ]
-            ]);
-            DB::table('procedure_requirements')->insert([
-                [
-                    'procedure_modality_id' => 43,
-                    'procedure_document_id' => $documentId9,
-                    'number' => 6,
                     'created_at' => now(),
                     'updated_at' => now()
                 ]
@@ -1287,7 +1262,7 @@ class UpdateNewReglament2026Part2 extends Seeder
             ProcedureRequirement::where('id', 2290)->delete();
             ProcedureRequirement::where('id', 2291)->delete();
             ProcedureRequirement::where('id', 2294)->delete();
-            ProcedureRequirement::where('id', 3345)->delete();
+
             DB::table('procedure_requirements')->where('id', '2295')->update([
                 'number' => 9,
             ]);
@@ -1323,15 +1298,6 @@ class UpdateNewReglament2026Part2 extends Seeder
                     'procedure_modality_id' => 65,
                     'procedure_document_id' => $documentId2,
                     'number' => 5,
-                    'created_at' => now(),
-                    'updated_at' => now()
-                ]
-            ]);
-            DB::table('procedure_requirements')->insert([
-                [
-                    'procedure_modality_id' => 65,
-                    'procedure_document_id' => $documentId9,
-                    'number' => 6,
                     'created_at' => now(),
                     'updated_at' => now()
                 ]
@@ -1529,34 +1495,12 @@ class UpdateNewReglament2026Part2 extends Seeder
             ProcedureRequirement::where('id', 1497)->delete();
             ProcedureRequirement::where('id', 1498)->delete();
             ProcedureRequirement::where('id', 1502)->delete();
-            ProcedureRequirement::where('id', 1503)->delete();
             ProcedureRequirement::where('id', 1879)->delete();
             ProcedureRequirement::where('id', 1880)->delete();
             ProcedureRequirement::where('id', 1881)->delete();
             ProcedureRequirement::where('id', 2310)->delete();
             ProcedureRequirement::where('id', 2311)->delete();
             ProcedureRequirement::where('id', 2312)->delete();
-            ProcedureRequirement::where('id', 2313)->delete();
-            ProcedureRequirement::where('id', 2314)->delete();
-            ProcedureRequirement::where('id', 3355)->delete();
-            DB::table('procedure_requirements')->insert([
-                [
-                    'procedure_modality_id' => 47,
-                    'procedure_document_id' => $documentId15,
-                    'number' => 0,
-                    'created_at' => now(),
-                    'updated_at' => now()
-                ]
-            ]);
-            DB::table('procedure_requirements')->insert([
-                [
-                    'procedure_modality_id' => 47,
-                    'procedure_document_id' => 421,
-                    'number' => 0,
-                    'created_at' => now(),
-                    'updated_at' => now()
-                ]
-            ]);
             DB::table('procedure_requirements')->insert([
                 [
                     'procedure_modality_id' => 47,
@@ -1589,15 +1533,6 @@ class UpdateNewReglament2026Part2 extends Seeder
                     'procedure_modality_id' => 47,
                     'procedure_document_id' => $documentId2,
                     'number' => 5,
-                    'created_at' => now(),
-                    'updated_at' => now()
-                ]
-            ]);
-            DB::table('procedure_requirements')->insert([
-                [
-                    'procedure_modality_id' => 47,
-                    'procedure_document_id' => $documentId9,
-                    'number' => 6,
                     'created_at' => now(),
                     'updated_at' => now()
                 ]
@@ -1800,7 +1735,7 @@ class UpdateNewReglament2026Part2 extends Seeder
             DB::table('procedure_requirements')->insert([
                 [
                     'procedure_modality_id' => $refinanciamientoLarDis2GModalityId,
-                    'procedure_document_id' => $documentId9,
+                    'procedure_document_id' => 452,
                     'number' => 6,
                     'created_at' => now(),
                     'updated_at' => now()
@@ -2029,17 +1964,17 @@ class UpdateNewReglament2026Part2 extends Seeder
             ProcedureRequirement::where('id', 2339)->delete();
             ProcedureRequirement::where('id', 2340)->delete();
             ProcedureRequirement::where('id', 2341)->delete();
-            DB::table('procedure_requirements')->where('id', '2342')->update([
-                'number' => 4,
-            ]);
-            DB::table('procedure_requirements')->where('id', '2343')->update([
-                'number' => 5,
-            ]);
             DB::table('procedure_requirements')->where('id', '2521')->update([
                 'number' => 0,
             ]);
             DB::table('procedure_requirements')->where('id', '3371')->update([
                 'number' => 3,
+            ]);
+            DB::table('procedure_requirements')->where('id', '2342')->update([
+                'number' => 4,
+            ]);
+            DB::table('procedure_requirements')->where('id', '2343')->update([
+                'number' => 5,
             ]);
             DB::table('procedure_requirements')->insert([
                 [
@@ -2101,15 +2036,20 @@ class UpdateNewReglament2026Part2 extends Seeder
             ProcedureRequirement::where('id', 2357)->delete();
             ProcedureRequirement::where('id', 2358)->delete();
             ProcedureRequirement::where('id', 2359)->delete();
-            ProcedureRequirement::where('id', 3361)->delete();
+            DB::table('procedure_requirements')->where('id', '2522')->update([
+                'number' => 0,
+            ]);
+            DB::table('procedure_requirements')->where('id', '3360')->update([
+                'number' => 3,
+            ]);
+            DB::table('procedure_requirements')->where('id', '3361')->update([
+                'number' => 5,
+            ]);
             DB::table('procedure_requirements')->where('id', '2360')->update([
                 'number' => 6,
             ]);
             DB::table('procedure_requirements')->where('id', '2361')->update([
                 'number' => 7,
-            ]);
-            DB::table('procedure_requirements')->where('id', '3360')->update([
-                'number' => 0,
             ]);
             DB::table('procedure_requirements')->insert([
                 [
@@ -2133,7 +2073,7 @@ class UpdateNewReglament2026Part2 extends Seeder
                 [
                     'procedure_modality_id' => 84,
                     'procedure_document_id' => $documentId3,
-                    'number' => 3,
+                    'number' => 2,
                     'created_at' => now(),
                     'updated_at' => now()
                 ]
@@ -2143,15 +2083,6 @@ class UpdateNewReglament2026Part2 extends Seeder
                     'procedure_modality_id' => 84,
                     'procedure_document_id' => $documentId2,
                     'number' => 4,
-                    'created_at' => now(),
-                    'updated_at' => now()
-                ]
-            ]);
-            DB::table('procedure_requirements')->insert([
-                [
-                    'procedure_modality_id' => 84,
-                    'procedure_document_id' => $documentId9,
-                    'number' => 5,
                     'created_at' => now(),
                     'updated_at' => now()
                 ]
@@ -2381,7 +2312,7 @@ class UpdateNewReglament2026Part2 extends Seeder
             DB::table('procedure_requirements')->insert([
                 [
                     'procedure_modality_id' => $reprogramacionLarDis2GModalityId,
-                    'procedure_document_id' => $documentId9,
+                    'procedure_document_id' => 452,
                     'number' => 5,
                     'created_at' => now(),
                     'updated_at' => now()
@@ -2616,17 +2547,17 @@ class UpdateNewReglament2026Part2 extends Seeder
             ProcedureRequirement::where('id', 2409)->delete();
             ProcedureRequirement::where('id', 2410)->delete();
             ProcedureRequirement::where('id', 2411)->delete();
-            DB::table('procedure_requirements')->where('id', '2412')->update([
-                'number' => 4,
-            ]);
-            DB::table('procedure_requirements')->where('id', '2413')->update([
-                'number' => 5,
-            ]);
             DB::table('procedure_requirements')->where('id', '2524')->update([
                 'number' => 0,
             ]);
             DB::table('procedure_requirements')->where('id', '3372')->update([
                 'number' => 3,
+            ]);
+            DB::table('procedure_requirements')->where('id', '2412')->update([
+                'number' => 4,
+            ]);
+            DB::table('procedure_requirements')->where('id', '2413')->update([
+                'number' => 5,
             ]);
             DB::table('procedure_requirements')->insert([
                 [
@@ -2688,18 +2619,20 @@ class UpdateNewReglament2026Part2 extends Seeder
             ProcedureRequirement::where('id', 2427)->delete();
             ProcedureRequirement::where('id', 2428)->delete();
             ProcedureRequirement::where('id', 2429)->delete();
-            ProcedureRequirement::where('id', 3367)->delete();
-            DB::table('procedure_requirements')->where('id', '2430')->update([
-                'number' => 6,
-            ]);
-            DB::table('procedure_requirements')->where('id', '2431')->update([
-                'number' => 7,
-            ]);
             DB::table('procedure_requirements')->where('id', '2525')->update([
                 'number' => 0,
             ]);
             DB::table('procedure_requirements')->where('id', '3366')->update([
                 'number' => 3,
+            ]);
+            DB::table('procedure_requirements')->where('id', '3367')->update([
+                'number' => 5,
+            ]);
+            DB::table('procedure_requirements')->where('id', '2430')->update([
+                'number' => 6,
+            ]);
+            DB::table('procedure_requirements')->where('id', '2431')->update([
+                'number' => 7,
             ]);
             DB::table('procedure_requirements')->insert([
                 [
@@ -2733,15 +2666,6 @@ class UpdateNewReglament2026Part2 extends Seeder
                     'procedure_modality_id' => 89,
                     'procedure_document_id' => $documentId2,
                     'number' => 4,
-                    'created_at' => now(),
-                    'updated_at' => now()
-                ]
-            ]);
-            DB::table('procedure_requirements')->insert([
-                [
-                    'procedure_modality_id' => 89,
-                    'procedure_document_id' => $documentId9,
-                    'number' => 5,
                     'created_at' => now(),
                     'updated_at' => now()
                 ]
@@ -2971,7 +2895,7 @@ class UpdateNewReglament2026Part2 extends Seeder
             DB::table('procedure_requirements')->insert([
                 [
                     'procedure_modality_id' => $repRefLarDis2GModalityId,
-                    'procedure_document_id' => $documentId9,
+                    'procedure_document_id' => 452,
                     'number' => 5,
                     'created_at' => now(),
                     'updated_at' => now()
