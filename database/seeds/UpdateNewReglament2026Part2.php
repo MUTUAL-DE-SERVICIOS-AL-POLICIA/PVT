@@ -3128,17 +3128,17 @@ class UpdateNewReglament2026Part2 extends Seeder
             ProcedureRequirement::where('id', 2440)->delete();
             ProcedureRequirement::where('id', 2441)->delete();
             ProcedureRequirement::where('id', 2442)->delete();
-            DB::table('procedure_requirements')->where('id', '2443')->update([
-                'number' => 4,
-            ]);
-            DB::table('procedure_requirements')->where('id', '2444')->update([
-                'number' => 5,
-            ]);
             DB::table('procedure_requirements')->where('id', '2526')->update([
                 'number' => 0,
             ]);
             DB::table('procedure_requirements')->where('id', '3368')->update([
                 'number' => 3,
+            ]);
+            DB::table('procedure_requirements')->where('id', '2443')->update([
+                'number' => 4,
+            ]);
+            DB::table('procedure_requirements')->where('id', '2444')->update([
+                'number' => 5,
             ]);
             DB::table('procedure_requirements')->insert([
                 [
@@ -3409,7 +3409,7 @@ class UpdateNewReglament2026Part2 extends Seeder
                 ]
             ]);
 
-            // Estacional para el Sector Pasivo de la Policía Boliviana
+            // Estacional para el Sector Pasivo de la Policía Boliviana (sin cónyuge)
             ProcedureRequirement::where('id', 2497)->delete();
             ProcedureRequirement::where('id', 2498)->delete();
             DB::table('procedure_requirements')->insert([
@@ -4067,7 +4067,7 @@ class UpdateNewReglament2026Part2 extends Seeder
                 [
                     'procedure_modality_id' => $reprogramacionRefFidelidadModalityId,
                     'procedure_document_id' => 367,
-                    'number' => 5,
+                    'number' => 4,
                     'created_at' => now(),
                     'updated_at' => now()
                 ]
@@ -4076,7 +4076,7 @@ class UpdateNewReglament2026Part2 extends Seeder
                 [
                     'procedure_modality_id' => $reprogramacionRefFidelidadModalityId,
                     'procedure_document_id' => 418,
-                    'number' => 6,
+                    'number' => 5,
                     'created_at' => now(),
                     'updated_at' => now()
                 ]
@@ -4085,7 +4085,7 @@ class UpdateNewReglament2026Part2 extends Seeder
                 [
                     'procedure_modality_id' => $reprogramacionRefFidelidadModalityId,
                     'procedure_document_id' => $documentId17,
-                    'number' => 7,
+                    'number' => 6,
                     'created_at' => now(),
                     'updated_at' => now()
                 ]
@@ -4094,7 +4094,7 @@ class UpdateNewReglament2026Part2 extends Seeder
                 [
                     'procedure_modality_id' => $reprogramacionRefFidelidadModalityId,
                     'procedure_document_id' => $documentId18,
-                    'number' => 8,
+                    'number' => 7,
                     'created_at' => now(),
                     'updated_at' => now()
                 ]
